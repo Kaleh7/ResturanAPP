@@ -12,8 +12,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(fn () => route('customers.login'));
-        $middleware->redirectUsersTo(fn () => route('customers.me'));
+        $middleware->redirectGuestsTo(function (Request $request) {
+            if ($request->is('employees*')) {
+                return route('employees.login');
+            }
+
+            return route('customers.login');
+        });
+
+        $middleware->redirectUsersTo(function (Request $request) {
+            if ($request->is('employees*')) {
+                return route('employees.me');
+            }
+
+            return route('customers.me');
+        });
+
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

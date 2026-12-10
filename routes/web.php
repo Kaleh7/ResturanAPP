@@ -12,6 +12,17 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::middleware('guest:employee')->group(function () {
+    Route::get('/employees/login', [EmployeeController::class, 'showLogin'])->name('employees.login');
+    Route::post('/employees/login', [EmployeeController::class, 'login'])->name('employees.login.attempt');
+});
+
+Route::middleware('auth:employee')->group(function () {
+    Route::get('/employees/me', [EmployeeController::class, 'me'])->name('employees.me');
+    Route::post('/employees/logout', [EmployeeController::class, 'logout'])->name('employees.logout');
+});
+
+
 
 Route::get('/menuitems', [MenuItemController::class, 'index'])->name('menuitems.index');
 Route::get('/menuitems/create', [MenuItemController::class, 'create']);

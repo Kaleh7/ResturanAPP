@@ -25,6 +25,8 @@ class StoreEmployeeRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'role' => 'required|string|in:admin,operation',
+            'email' => 'required|email|unique:employees,email',
+            'password' => 'required|string|min:8|',
         ];
     }
 }

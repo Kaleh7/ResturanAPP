@@ -25,6 +25,8 @@ class UpdateEmployeeRequest extends FormRequest
         return [
             'name' => 'sometimes|string|max:255',
             'role' => 'sometimes|string|in:admin,operation',
+            'email' => 'sometimes|email|unique:employees,email,' . $this->route('employee'),
+            'password' => 'sometimes|string|min:8|confirmed',
         ];
     }
 }

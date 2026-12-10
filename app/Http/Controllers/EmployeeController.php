@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginEmployeeRequest;
 use App\Http\Requests\StoreEmployeeRequest;
 use App\Http\Requests\UpdateEmployeeRequest;
 use App\Models\Employee;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class EmployeeController extends Controller
@@ -55,5 +59,37 @@ class EmployeeController extends Controller
 
         return redirect()->route('employees.index')
             ->with('success', 'Employee deleted successfully.');
+    }
+
+    public function showLogin(): View
+    {
+        return view('employees.login');
+    }
+
+    public function login(LoginEmployeeRequest $request): RedirectResponse
+    {
+        if (! Auth::guard('employee')->attempt($request->validated())) {
+            return back()
+                ->withErrors(['email' => 'These credentials do not match our records.'])
+                ->onlyInput('email');
+        }
+
+        $request->session()->regenerate();
+
+        return redirect()->intended(route('employees.me'));
+    }
+
+    public function me(): View
+    {
+        return view('employees.me', ['employee' => Auth::guard('employee')->user()]);
+    }
+
+    public function logout(Request $request): RedirectResponse
+    {
+        Auth::guard('employee')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('employees.login');
     }
 }
