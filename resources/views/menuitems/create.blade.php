@@ -1,20 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add Menu Item</title>
-    <style>
-        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        .error { color: #dc2626; font-size: 0.9em; margin-top: 4px; }
-        button { margin-top: 16px; padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Add Menu Item')
+
+@section('content')
     <h1>Add Menu Item</h1>
 
-    <form method="POST" action="{{ url('/menuitems') }}">
+    <form method="POST" action="{{ url('/menuitems') }}" class="form-box">
         @csrf
 
         <label for="name">Name</label>
@@ -45,5 +36,4 @@
         <button type="submit">Save</button>
         <a href="{{ route('menuitems.index') }}">Back</a>
     </form>
-</body>
-</html>
+@endsection

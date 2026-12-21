@@ -48,6 +48,11 @@ class SectionController extends Controller
 
     public function destroy(Section $section)
     {
+        if ($section->menuItems()->exists()) {
+            return redirect()->route('sections.index')
+                ->with('error', 'Cannot delete a section that still has menu items.');
+        }
+
         $section->delete();
 
         return redirect()->route('sections.index');

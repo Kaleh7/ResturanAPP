@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateEmployeeRequest extends FormRequest
 {
@@ -25,8 +26,8 @@ class UpdateEmployeeRequest extends FormRequest
         return [
             'name' => 'sometimes|string|max:255',
             'role' => 'sometimes|string|in:admin,operation',
-            'email' => 'sometimes|email|unique:employees,email,' . $this->route('employee'),
-            'password' => 'sometimes|string|min:8|confirmed',
+            'email' => ['sometimes', 'email', 'max:255', Rule::unique('employees', 'email')->ignore($this->route('employee'))],
+            'password' => 'nullable|string|min:8',
         ];
     }
 }

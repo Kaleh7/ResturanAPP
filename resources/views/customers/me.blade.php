@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>My Profile</title>
-    <style>
-        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
-        .card { border: 1px solid #ddd; border-radius: 6px; padding: 20px; margin-bottom: 16px; }
-        button { padding: 8px 16px; background: #dc2626; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'My Profile')
+
+@section('content')
     <h1>My Profile</h1>
 
     <div class="card">
@@ -20,7 +13,6 @@
 
     <form method="POST" action="{{ route('customers.logout') }}">
         @csrf
-        <button type="submit">Log Out</button>
+        <button type="submit" class="button-danger">Log Out</button>
     </form>
-</body>
-</html>
+@endsection

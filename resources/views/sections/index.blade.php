@@ -1,20 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Sections</title>
-    <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .button { display: inline-block; padding: 8px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 4px; margin-bottom: 16px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-        th { background: #f3f4f6; }
-        form { display: inline; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Sections')
+
+@section('content')
     <h1>Sections</h1>
     <a href="{{ route('sections.create') }}" class="button">+ Add Section</a>
+
+    @if (session('error'))
+        <div class="alert-error">{{ session('error') }}</div>
+    @endif
 
     <table>
         <thead>
@@ -44,5 +38,4 @@
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+@endsection

@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ $menuItem->name }}</title>
-    <style>
-        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
-        .card { border: 1px solid #ddd; border-radius: 6px; padding: 20px; margin-bottom: 16px; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', $menuItem->name)
+
+@section('content')
     <h1>Menu Item Details</h1>
 
     <div class="card">
@@ -20,5 +14,4 @@
 
     <a href="{{ url('/menuitems/edit/'.$menuItem->id) }}">Edit</a> |
     <a href="{{ route('menuitems.index') }}">Back</a>
-</body>
-</html>
+@endsection

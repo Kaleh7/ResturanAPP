@@ -1,19 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Menu Items</title>
-    <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .button { display: inline-block; padding: 8px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 4px; margin-bottom: 16px; }
-        .alert { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 4px; margin-bottom: 16px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-        th { background: #f3f4f6; }
-        form { display: inline; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Menu Items')
+
+@section('content')
     <h1>Menu Items</h1>
     <a href="{{ url('/menuitems/create') }}" class="button">+ Add Menu Item</a>
 
@@ -53,5 +42,4 @@
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+@endsection

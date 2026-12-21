@@ -2,16 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Employee extends authenticatable
+class Employee extends Authenticatable
 {
-    protected $fillable = ['name', 'role', 'email', 'password'];
+    protected $fillable = ['name', 'role', 'password', 'email'];
+
     protected $hidden = ['password'];
+
     protected $casts = [
         'password' => 'hashed',
     ];
-
-
 }

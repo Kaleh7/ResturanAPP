@@ -1,29 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Shopping Cart</title>
-    <style>
-        body { font-family: sans-serif; max-width: 850px; margin: 40px auto; padding: 0 20px; }
-        .alert { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 4px; margin-bottom: 16px; }
-        .error { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 4px; margin-bottom: 16px; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
-        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-        th, tfoot td { background: #f3f4f6; font-weight: bold; }
-        input[type="number"] { width: 65px; padding: 4px; }
-        form { display: inline; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Shopping Cart')
+
+@section('content')
     <h1>Your Cart</h1>
-    <p><a href="{{ route('customers.me') }}">My Profile</a></p>
 
     @if (session('success'))
         <div class="alert">{{ session('success') }}</div>
     @endif
 
     @if ($errors->any())
-        <div class="error">{{ $errors->first() }}</div>
+        <div class="alert-error">{{ $errors->first() }}</div>
     @endif
 
     <table>
@@ -47,7 +34,7 @@
                         <form method="POST" action="{{ route('cart.update', $item) }}">
                             @csrf
                             @method('PATCH')
-                            <input type="number" name="qty" value="{{ $item->pivot->qty }}" min="1" max="99" required>
+                            <input type="number" name="qty" class="qty-input" value="{{ $item->pivot->qty }}" min="1" max="99" required>
                             <button type="submit">Update</button>
                         </form>
                     </td>
@@ -72,6 +59,11 @@
         </tfoot>
     </table>
 
+    <form method="POST" action="{{ route('orders.store') }}">
+        @csrf
+        <button type="submit" class="button-green">Place order</button>
+    </form>
+
     <h2>Add Menu Items</h2>
     <table>
         <thead>
@@ -92,7 +84,7 @@
                         <form method="POST" action="{{ route('cart.store') }}">
                             @csrf
                             <input type="hidden" name="item_id" value="{{ $menuItem->id }}">
-                            <input type="number" name="qty" value="1" min="1" max="99" required>
+                            <input type="number" name="qty" class="qty-input" value="1" min="1" max="99" required>
                             <button type="submit">Add</button>
                         </form>
                     </td>
@@ -102,5 +94,4 @@
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+@endsection
